@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+	<title>Welcome to my App</title>
+</head>
+<body>
+	<h1> Therapy's House</h1>
+	
+	<a th:href="@{/employees/add}" class="btn btn-primary">New Employee</a>
+	<table class="table table-dark table-hover">
+		<thead>
+			<tr>
+				<th>Age</th>
+				<th>FullName</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="emp : ${employees}">
+				<td th:text="${emp.age}"></td>
+				<td th:text="${emp.fullname}"></td>
+				<td>
+					<a th:href="@{'/employees/delete/' + ${emp.id}}" class="btn btn-danger">Delete</a>
+					<a th:href="@{'/employees/update/' + ${emp.id}}" class="btn btn-warning">Edit</a>
+					<a th:href="@{'/employees/details/' + ${emp.id}}" class="btn btn-info">Details</a>	
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
